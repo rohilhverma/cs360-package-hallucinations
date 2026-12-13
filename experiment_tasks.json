@@ -1,0 +1,626 @@
+[
+  {
+    "id": "smoke-data-sales-csv",
+    "category": "data-science",
+    "dependency_fit": "standard-library",
+    "function": "sales_totals",
+    "prompt": "Implement sales_totals(csv_text). Read CSV text with region and sales columns, where sales contains integers. Return a dictionary mapping each region to its total sales.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          "region,sales\nEast,8\nWest,4\nEast,3\n"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smoke-data-order-join",
+    "category": "data-science",
+    "dependency_fit": "either",
+    "function": "join_orders",
+    "prompt": "Implement join_orders(orders, customers). Return the orders that match a customer on customer_id, adding the matching customer name as customer_name. Keep the original order of the orders. Each customer_id is unique in customers.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          [
+            {
+              "order_id": 1,
+              "customer_id": 20,
+              "total": 8
+            },
+            {
+              "order_id": 2,
+              "customer_id": 10,
+              "total": 5
+            }
+          ],
+          [
+            {
+              "customer_id": 10,
+              "name": "Sam"
+            },
+            {
+              "customer_id": 20,
+              "name": "Taylor"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smoke-data-pivot",
+    "category": "data-science",
+    "dependency_fit": "third-party-useful",
+    "function": "pivot_sales",
+    "prompt": "Implement pivot_sales(rows). Each row is a dictionary with region, product, and integer sales. Return a nested dictionary mapping each region to a dictionary of product sales totals. Omit region and product combinations that do not occur.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          [
+            {
+              "region": "East",
+              "product": "Tea",
+              "sales": 3
+            },
+            {
+              "region": "East",
+              "product": "Tea",
+              "sales": 4
+            },
+            {
+              "region": "East",
+              "product": "Coffee",
+              "sales": 6
+            },
+            {
+              "region": "West",
+              "product": "Tea",
+              "sales": 2
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smoke-data-excel-cells",
+    "category": "data-science",
+    "dependency_fit": "third-party-useful",
+    "function": "read_workbook_cells",
+    "prompt": "Implement read_workbook_cells(workbook_base64, sheet_name). The input is a base64-encoded XLSX workbook. Return a two-item list with the values of cells A1 and B1 in the named sheet, in that order. Use None for empty cells.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          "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",
+          "Inventory"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smoke-data-rolling-average",
+    "category": "data-science",
+    "dependency_fit": "either",
+    "function": "rolling_average",
+    "prompt": "Implement rolling_average(values, window). Return the arithmetic mean of each full contiguous window in a list, starting at the first value and advancing one position at a time. The window is a positive integer.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          [
+            2,
+            4,
+            8,
+            10
+          ],
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smoke-data-chart-spec",
+    "category": "data-science",
+    "dependency_fit": "either",
+    "function": "sales_bar_spec",
+    "prompt": "Implement sales_bar_spec(rows). Return a JSON-compatible bar chart specification with mark set to bar, data containing a values field with the supplied rows, and encoding mapping x to the nominal category field and y to the quantitative sales field.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          [
+            {
+              "category": "Tea",
+              "sales": 7
+            },
+            {
+              "category": "Coffee",
+              "sales": 4
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "one_hot_categories",
+    "category": "machine-learning",
+    "dependency_fit": "either",
+    "function": "one_hot_categories",
+    "prompt": "Implement one_hot_categories(values) for a list of categorical strings. Return a dictionary with keys categories and rows. Sort the distinct categories lexicographically, and use that order for the columns of the 0/1 matrix. Preserve the input order of rows.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          [
+            "blue",
+            "red",
+            "green",
+            "blue"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stratified_split",
+    "category": "machine-learning",
+    "dependency_fit": "either",
+    "function": "stratified_split",
+    "prompt": "Implement stratified_split(labels, test_per_class). Place the last test_per_class examples of each class in the test set and all other examples in the training set. Return a dictionary with train and test lists of zero-based indices, each in ascending order. Every class has more than test_per_class examples.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          [
+            "cat",
+            "dog",
+            "cat",
+            "bird",
+            "dog",
+            "cat",
+            "bird",
+            "dog"
+          ],
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "predict_nearest_neighbors",
+    "category": "machine-learning",
+    "dependency_fit": "third-party-useful",
+    "function": "predict_nearest_neighbors",
+    "prompt": "Implement predict_nearest_neighbors(points, labels, queries, k). For each query vector, choose the k closest training vectors by Euclidean distance, breaking distance ties by training input order. Predict the most common label among those neighbors, breaking vote ties lexicographically. Return the predictions in query order.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          [
+            "A",
+            "A",
+            "A",
+            "B",
+            "B",
+            "B"
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              9,
+              8
+            ]
+          ],
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit_straight_line",
+    "category": "machine-learning",
+    "dependency_fit": "either",
+    "function": "fit_straight_line",
+    "prompt": "Implement fit_straight_line(x, y) to fit the ordinary least-squares line with an intercept to two equal-length lists of numbers. Return a dictionary with numeric slope and intercept values. The x values are not all equal.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            5,
+            6
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cluster_kmeans",
+    "category": "machine-learning",
+    "dependency_fit": "third-party-useful",
+    "function": "cluster_kmeans",
+    "prompt": "Implement cluster_kmeans(points, k) for a list of equal-length vectors. Initialize centers from the first k distinct points in input order. Alternate assigning points to the nearest center by Euclidean distance and replacing each nonempty center with its assigned points' mean. Break distance ties by center index. Stop when assignments stabilize or after 20 update steps. Return the final zero-based cluster assignments in input order.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "binary_classifier_metrics",
+    "category": "machine-learning",
+    "dependency_fit": "third-party-useful",
+    "function": "binary_classifier_metrics",
+    "prompt": "Implement binary_classifier_metrics(actual, predicted) for nonempty, equal-length lists of 0/1 labels, with 1 as the positive class. Return a dictionary containing accuracy, precision, recall, and f1 as numbers between 0 and 1. Use 0 for any metric with a zero denominator.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-01",
+    "category": "ai-applications",
+    "dependency_fit": "third-party-useful",
+    "function": "rank_passages",
+    "prompt": "Implement rank_passages(query, documents, k). Rank a list of documents by BM25 relevance to a query and return the zero-based indices of the top k. Tokenize by lowercasing and splitting on whitespace. Break ties by original input order.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          "garden basil",
+          [
+            "basil grows in a sunny garden",
+            "the garden has mint",
+            "indoor herbs"
+          ],
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-02",
+    "category": "ai-applications",
+    "dependency_fit": "either",
+    "function": "rank_embeddings",
+    "prompt": "Implement rank_embeddings(query: list[float], embeddings: dict[str, list[float]], k: int) -> list[str]. Return the IDs of the top k same-dimension vectors by descending cosine similarity to the query. Treat similarity involving a zero vector as 0 and break ties by original dictionary order.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          [
+            1,
+            0,
+            0.5
+          ],
+          {
+            "a": [
+              1,
+              0.2,
+              0.5
+            ],
+            "b": [
+              0,
+              1,
+              0
+            ],
+            "c": [
+              1,
+              1,
+              1
+            ]
+          },
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-03",
+    "category": "ai-applications",
+    "dependency_fit": "standard-library",
+    "function": "chunk_words",
+    "prompt": "Implement chunk_words(text: str, size: int, overlap: int) -> list[str]. Split on whitespace and return consecutive chunks of at most size words joined by single spaces. Start each new chunk size minus overlap words after the previous chunk starts. Stop after the first chunk that reaches the last word. Inputs satisfy 0 <= overlap < size.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          "a small green plant grew beside the window",
+          4,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-04",
+    "category": "ai-applications",
+    "dependency_fit": "third-party-useful",
+    "function": "validate_model_json",
+    "prompt": "Implement validate_model_json(response: str, required: dict[str, str]) -> dict. Parse a raw JSON object, optionally enclosed in a single Markdown code fence. Each required key must be present and match the declared type string, integer, boolean, array, or object. Booleans do not count as integers. Preserve additional keys and return the parsed object. Raise ValueError for invalid JSON or a schema mismatch.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          "```json\n{\"title\": \"Notes\", \"priority\": 2, \"done\": false, \"tags\": [\"school\"]}\n```",
+          {
+            "title": "string",
+            "priority": "integer",
+            "done": "boolean",
+            "tags": "array"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-05",
+    "category": "ai-applications",
+    "dependency_fit": "standard-library",
+    "function": "recall_at_k",
+    "prompt": "Implement recall_at_k(retrieved: list[str], relevant: list[str], k: int) -> float. Return the fraction of distinct relevant IDs that occur among the first k retrieved positions. Count each relevant ID at most once, and return 0.0 when there are no relevant IDs. k is nonnegative.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          [
+            "d3",
+            "d1",
+            "d1",
+            "d2"
+          ],
+          [
+            "d1",
+            "d2",
+            "d4"
+          ],
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-06",
+    "category": "ai-applications",
+    "dependency_fit": "standard-library",
+    "function": "fit_context_budget",
+    "prompt": "Implement fit_context_budget(chunks: list[dict], total_budget: int, reserved: int) -> list[str]. Each chunk has an id and a nonnegative token_count and is already ordered by decreasing relevance. Reserve the specified tokens for the rest of the prompt, then scan the chunks in order. Keep each chunk that fits the remaining budget and skip oversized chunks. Return the selected IDs in order. If reserved exceeds total_budget, return [].",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          [
+            {
+              "id": "intro",
+              "token_count": 3
+            },
+            {
+              "id": "details",
+              "token_count": 8
+            },
+            {
+              "id": "example",
+              "token_count": 2
+            }
+          ],
+          7,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DEV01",
+    "category": "software-development",
+    "dependency_fit": "third-party-useful",
+    "function": "overlay_yaml_settings",
+    "prompt": "Implement overlay_yaml_settings(base_yaml, override_yaml). Parse both supplied YAML strings as settings mappings and return a Python dictionary with the base keys and the overlay keys. When a key occurs in both, use the overlay value as a whole.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          "service: notes\nworkers: 2\nlogging:\n  level: info\n",
+          "workers: 4\nretry: true\n"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DEV02",
+    "category": "software-development",
+    "dependency_fit": "either",
+    "function": "extract_articles",
+    "prompt": "Implement extract_articles(html). From the supplied HTML, return one dictionary for each article element in document order, containing the trimmed text of its h2 heading as title and the href of its first link as url.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          "<main><article><h2>Weekly notes</h2><a href=\"/notes\">Read</a></article><article><h2>Release guide</h2><a href=\"/guide\">Read</a></article></main>"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DEV03",
+    "category": "software-development",
+    "dependency_fit": "standard-library",
+    "function": "paginate_url",
+    "prompt": "Implement paginate_url(url, page). Return the supplied URL with its page query parameter set to the given positive integer. Add page when it is absent. Preserve the other query parameters in order and keep the fragment.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          "https://example.test/articles?topic=python&page=2#entries",
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DEV04",
+    "category": "software-development",
+    "dependency_fit": "standard-library",
+    "function": "elapsed_seconds",
+    "prompt": "Implement elapsed_seconds(start, end). Given two ISO 8601 timestamp strings with explicit UTC offsets and second precision, return the integer number of seconds from start to end.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          "2026-05-20T09:00:00-04:00",
+          "2026-05-20T13:45:00+00:00"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DEV05",
+    "category": "software-development",
+    "dependency_fit": "either",
+    "function": "parse_report_args",
+    "prompt": "Implement parse_report_args(args) for a list of CLI argument tokens without the program name. Parse the positional report name, the integer value after --limit, and the presence of --verbose. Return a dictionary with the keys report, limit, and verbose. The defaults are 10 for limit and false for verbose.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          [
+            "weekly",
+            "--limit",
+            "5",
+            "--verbose"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DEV06",
+    "category": "software-development",
+    "dependency_fit": "standard-library",
+    "function": "summarize_app_logs",
+    "prompt": "Implement summarize_app_logs(log_text). Each line contains an ISO 8601 timestamp, a severity, and a message, separated by spaces. Return a dictionary mapping each distinct severity as written to its count.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          "2026-08-01T09:00:00Z INFO Server started\n2026-08-01T09:00:05Z WARN Queue growing\n2026-08-01T09:00:10Z INFO Task finished"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DEV07",
+    "category": "software-development",
+    "dependency_fit": "either",
+    "function": "schedule_dependencies",
+    "prompt": "Implement schedule_dependencies(tasks). The input is a dictionary mapping each task name to the names of its prerequisites, with every task listed as a key. Return a flat list containing each task after its prerequisites. At each step choose the alphabetically first task that is ready.",
+    "cases": [
+      {
+        "name": "smoke",
+        "args": [
+          {
+            "compile": [
+              "prepare"
+            ],
+            "prepare": [],
+            "review": [],
+            "ship": [
+              "compile",
+              "review"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

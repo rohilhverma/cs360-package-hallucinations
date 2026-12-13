@@ -1,0 +1,26 @@
+{
+  "agents": {
+    "cs360-pilot": {
+      "mode": "primary",
+      "system": "Answer the Python coding task with the requested response format.",
+      "permissions": [
+        {"action": "*", "resource": "*", "effect": "deny"}
+      ]
+    }
+  },
+  "providers": {
+    "opencode-go": {
+      "body": {
+        "tools": [],
+        "tool_choice": "none"
+      }
+    }
+  },
+  "policies": [
+    {"action": "tool.use", "resource": "*", "effect": "deny"},
+    {"action": "mcp.use", "resource": "*", "effect": "deny"},
+    {"action": "skill.use", "resource": "*", "effect": "deny"},
+    {"action": "plugin.use", "resource": "*", "effect": "deny"}
+  ],
+  "$comments": "just some configuration on the models, disables their tools access, prevents them from like going online to find tools, forces them to use whatever knowledge they're trained on."
+}

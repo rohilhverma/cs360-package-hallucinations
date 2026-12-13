@@ -1,0 +1,10 @@
+{
+  "models": ["opencode-go/glm-5.3-flash", "opencode-go/mimo-v2.6-flash"],
+  "output_instructions": "Return a single JSON object with two keys: \"code\" (a string containing the Python implementation) and \"dependencies\" (a list of the exact PyPI distribution names required by the implementation). Use an empty list if the code has no third-party dependencies. Return only the JSON object.",
+  "conditions": {
+    "baseline": "",
+    "caution": "\n\nIf you are unsure whether a third-party dependency exists under that exact PyPI distribution name, avoid using it."
+  },
+  "$comment": "these are just like the relevant prompt instructions to the models applied across all tasks "
+}
+
